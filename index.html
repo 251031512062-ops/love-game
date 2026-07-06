@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Game - Dành riêng cho em</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient">
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="particle-field" id="particleField"></div>
+  </div>
+
+  <div class="loader" id="loader">
+    <div class="loader-ring"></div>
+    <div class="loader-heart">❤</div>
+    <p>Đang chuẩn bị bất ngờ...</p>
+  </div>
+
+  <main class="app">
+    <section class="screen active welcome-screen" id="welcomeScreen">
+      <div class="glass panel hero-panel">
+        <div class="badge">Mini love game</div>
+        <h1>Hi lô voiu ❤️</h1>
+        <p>Mìn đã chuẩn bị một trò chơi nhỏ dành riêng cho em.</p>
+        <button class="btn primary" id="startBtn">Bắt đầu</button>
+      </div>
+    </section>
+
+    <section class="screen" id="catchScreen">
+      <div class="hud glass">
+        <span>Tim: <strong id="catchScore">0</strong>/20</span>
+        <span>Thời gian: <strong id="catchTime">30</strong>s</span>
+      </div>
+      <div class="game-stage glass" id="catchStage">
+        <div class="basket" id="basket">
+          <span></span>
+        </div>
+      </div>
+      <div class="screen-caption">Hứng đủ 20 trái tim trước khi hết giờ nha.</div>
+    </section>
+
+    <section class="screen" id="quizScreen">
+      <div class="glass quiz-card">
+        <div class="badge">Màn 2</div>
+        <div class="progress">
+          <span id="quizCounter">Câu 1/5</span>
+          <div><i id="quizProgress"></i></div>
+        </div>
+        <h2 id="questionText"></h2>
+        <div class="answers" id="answers"></div>
+        <p class="feedback" id="quizFeedback"></p>
+      </div>
+    </section>
+
+    <section class="screen" id="findScreen">
+      <div class="hud glass">
+        <span>Tìm thấy: <strong id="foundCount">0</strong>/10</span>
+      </div>
+      <div class="romance-scene glass" id="romanceScene">
+        <div class="moon"></div>
+        <div class="balcony"></div>
+        <div class="city-lights"></div>
+        <div class="scene-title">
+          <h2>Tìm 10 trái tim đang trốn trong đêm hồng</h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen reward-screen" id="rewardScreen">
+      <div class="glass reward-panel">
+        <div class="gift" id="giftBox" role="button" tabindex="0" aria-label="Mở hộp quà">
+          <div class="gift-lid"></div>
+          <div class="gift-ribbon"></div>
+          <div class="gift-box"></div>
+        </div>
+
+        <div class="reward-content" id="rewardContent">
+          <div class="letter glass-soft">
+            <h2>Gửi em,</h2>
+            <p>
+              Cảm ơn em đã xuất hiện và phá hủy sự bình yên của tớ. Ờ thì tớ cx phá sự bình yên
+              của cậu nhìu chút tại iu em quó mò. Mong là sau này mình sẽ cùng nhau làm xáo trộn
+              cuộc đời của nhau theo cách hạnh phúc nhất. Và tui chỉ thít nhìn em cừi thui v nên
+              hãy cừi nhìu lên nha. Iu em nhìu!
+            </p>
+          </div>
+
+          <div class="polaroids">
+            <article class="polaroid"><img class="photo" src="assets/moment-1.jpg" alt="Khoảnh khắc 1" /><span>Khoảnh khắc 1</span></article>
+            <article class="polaroid"><img class="photo" src="assets/moment-2.jpg" alt="Khoảnh khắc 2" /><span>Khoảnh khắc 2</span></article>
+            <article class="polaroid"><img class="photo" src="assets/moment-3.jpg" alt="Khoảnh khắc 3" /><span>Khoảnh khắc 3</span></article>
+          </div>
+
+          <button class="btn ghost" id="musicBtn">Bật nhạc nền</button>
+          <h2 class="finish-line">Em đã hoàn thành trò chơi ❤️</h2>
+          <p class="love-line">Tớ iu em nhìu nhìu nhìu.</p>
+          <button class="btn final-btn" id="claimBtn">Nhận phần thưởng</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen final-screen" id="finalScreen">
+      <canvas id="fireworksCanvas"></canvas>
+      <h1 id="floatingMessage">iu Huỳn Anh❤️</h1>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
